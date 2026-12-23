@@ -19,6 +19,7 @@ import {
 import { periodOccupancy, dayOccupancy, dayGaps, fmtHM, scheduleForDay } from "@/lib/occupancy";
 import { AIInsightCard } from "@/components/AIInsightCard";
 import { AnalysisPanel } from "@/components/AnalysisPanel";
+import { AnnualAnalysisSection } from "@/components/AnnualAnalysisSection";
 import { SmartGoalCard } from "@/components/SmartGoalCard";
 import { computeSmartGoalV2 } from "@/lib/smart-goal-v2";
 import { CollapsibleSection } from "@/components/CollapsibleSection";

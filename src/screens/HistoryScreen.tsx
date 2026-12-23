@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { CalendarDays, ChevronDown, Pencil, Plus, Trash2 } from "lucide-react";
 import { CollapsibleSection } from "@/components/CollapsibleSection";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ptBR } from "date-fns/locale";
