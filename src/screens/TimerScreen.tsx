@@ -22,7 +22,7 @@ export function TimerScreen() {
   const [, setTick] = useState(0);
   useEffect(() => {
     if (!timer.isRunning) return;
-    const id = window.setInterval(() => setTick((t) => t + 1), 250);
+    const id = window.setInterval(() => setTick((t) => t + 1), 1000);
     return () => window.clearInterval(id);
   }, [timer.isRunning]);
 

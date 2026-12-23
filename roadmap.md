@@ -1,9 +1,10 @@
 # Historical financial import
 
 ## SaaS error review
-- [ ] Fix durable sync, deletion races, account isolation, and incomplete history downloads.
-- [ ] Correct overlapping occupancy, idle gaps, weekly trend, and historical ticket calculations.
-- [ ] Validate appointment dates and inspect login, navigation, and report errors.
+- [ ] Sync normal appointments without requiring the absent is_historical database column.
+- [ ] Clamp worked time to the current time and keep regression tests.
+- [ ] Preserve service links during edits and stable focus in open sheets.
+- [ ] Refresh dates after midnight, pause hidden AI requests, and reduce timer renders.
 - [ ] Run regression tests and public desktop/mobile checks; authenticated checks require access to the existing account.
 
 - [x] Read the import requirements and verify the supplied weekly totals.

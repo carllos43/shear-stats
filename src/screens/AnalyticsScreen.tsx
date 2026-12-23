@@ -150,6 +150,7 @@ export function AnalyticsScreen() {
   const [gearOpen, setGearOpen] = useState(false);
   const [weeklyHistory, setWeeklyHistory] = useState<WeeklyStat[]>([]);
   const [tick, setTick] = useState(0);
+  const currentDay = startOfDay(new Date()).getTime();
 
   // tick a cada 60s para recalcular meta inteligente em tempo real
   useEffect(() => {
@@ -176,7 +177,7 @@ export function AnalyticsScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id]);
 
-  const { from, to, label, days } = useMemo(() => rangeFor(range), [range, tick]);
+  const { from, to, label, days } = useMemo(() => rangeFor(range), [range, currentDay]);
 
   const periodItems = useMemo(
     () =>
@@ -261,7 +262,7 @@ export function AnalyticsScreen() {
   );
   const todayCfg = useMemo(
     () => scheduleForDay(workSchedule, new Date().getDay()),
-    [workSchedule],
+    [workSchedule, currentDay],
   );
 
   // Projeção realista: ritmo R$/h × horas restantes do expediente.
@@ -325,7 +326,7 @@ export function AnalyticsScreen() {
       if (diff >= 0 && diff < 7) out[6 - diff] += a.price;
     }
     return out;
-  }, [appointments]);
+  }, [appointments, currentDay]);
 
   // Dados consolidados de "hoje" para o card de IA (independente do range selecionado)
   const todayData = useMemo(() => {
@@ -353,7 +354,7 @@ export function AnalyticsScreen() {
   }, [appointments, todayOcc, todayProjection, todayGaps]);
 
   // Gráfico semanal (sempre da semana atual)
-  const weekStart = useMemo(() => startOfWeek(new Date()), []);
+  const weekStart = useMemo(() => startOfWeek(new Date()), [currentDay]);
   const weekDays = useMemo(
     () => Array.from({ length: 7 }, (_, i) => addDays(weekStart, i)),
     [weekStart],
@@ -369,7 +370,7 @@ export function AnalyticsScreen() {
     return totals;
   }, [appointments, weekStart]);
   const maxDay = useMemo(() => Math.max(...dailyTotals, 1), [dailyTotals]);
-  const todayIdx = useMemo(() => weekDays.findIndex((d) => isSameDay(d, new Date())), [weekDays]);
+  const todayIdx = useMemo(() => weekDays.findIndex((d) => isSameDay(d, new Date())), [weekDays, currentDay]);
   const weekTotal = useMemo(() => dailyTotals.reduce((s, v) => s + v, 0), [dailyTotals]);
 
   // Insights

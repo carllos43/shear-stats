@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Zap, CheckCircle2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Header } from "@/components/Header";
 import { BottomSheet } from "@/components/BottomSheet";
 import { useAppStore } from "@/store/app-store";
@@ -122,7 +122,14 @@ export function HomeScreen() {
     setQuickOpen(false);
   };
 
-  const today = useMemo(() => new Date(), []);
+  const [today, setToday] = useState(() => new Date());
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const current = new Date();
+      setToday((previous) => isSameDay(previous, current) ? previous : current);
+    }, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
   const todayItems = useMemo(
     () =>
       appointments

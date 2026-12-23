@@ -78,7 +78,8 @@ export function dayOccupancy(
     const sd = new Date(a.started_at).getTime();
     const ed = a.ended_at ? new Date(a.ended_at).getTime() : now.getTime();
     const aStart = Math.max(sd, winStart.getTime());
-    const aEnd = Math.min(ed, winEnd.getTime());
+    // Nunca contabiliza como trabalhado um trecho que ainda está no futuro.
+    const aEnd = Math.min(ed, winEnd.getTime(), now.getTime());
     if (Number.isFinite(aStart) && Number.isFinite(aEnd) && aEnd > aStart) ranges.push([aStart, aEnd]);
   }
   ranges.sort((a, b) => a[0] - b[0]);

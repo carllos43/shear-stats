@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Sparkles, Target, TrendingUp, CalendarDays } from "lucide-react";
 import { generateAnalysis, type AnalysisResult } from "@/lib/ai-insight.functions";
 import { formatBRL } from "@/lib/haptics";
+import { useAppStore } from "@/store/app-store";
 
 interface Props {
   total: number;
@@ -45,11 +46,13 @@ const hashKey = (p: Omit<Props, "periodLabel">) =>
   });
 
 export function AIInsightCard(props: Props) {
+  const activeTab = useAppStore((s) => s.activeTab);
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [loading, setLoading] = useState(false);
   const reqId = useRef(0);
 
   useEffect(() => {
+    if (activeTab !== "analytics") return;
     const key = hashKey(props);
     const cached = cache.get(key);
     if (cached) {
@@ -99,6 +102,7 @@ export function AIInsightCard(props: Props) {
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
+    activeTab,
     props.total,
     props.goal,
     props.occupancy,

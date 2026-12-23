@@ -192,7 +192,14 @@ export function HistoryScreen() {
   const addAppointment = useAppStore((s) => s.addAppointment);
   const [addOpen, setAddOpen] = useState(false);
 
-  const today = useMemo(() => startOfDay(new Date()), []);
+  const [today, setToday] = useState(() => startOfDay(new Date()));
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const current = startOfDay(new Date());
+      setToday((previous) => previous.getTime() === current.getTime() ? previous : current);
+    }, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
   const [selected, setSelected] = useState<Date>(today);
   const [filter, setFilter] = useState<string | "all">("all");
   const [filterOpen, setFilterOpen] = useState(false);
@@ -501,6 +508,7 @@ function EditSheet({
 }) {
   const barberPercentage = useAppStore((s) => s.profile.barber_percentage);
   const [name, setName] = useState("");
+  const [serviceId, setServiceId] = useState<string | null>(null);
   const [price, setPrice] = useState("");
   const [note, setNote] = useState("");
   const [payment, setPayment] = useState<PaymentMethod | null>(null);
@@ -510,6 +518,7 @@ function EditSheet({
   useEffect(() => {
     if (appointment) {
       setName(appointment.service_name);
+      setServiceId(appointment.service_id);
       setPrice(appointment.price.toString());
       setNote(appointment.note ?? "");
       setPayment(appointment.payment_method ?? null);
@@ -526,10 +535,11 @@ function EditSheet({
             key={s.id}
             onClick={() => {
               setName(s.name);
+              setServiceId(s.id);
               setPrice(s.price.toString());
             }}
             className={`shrink-0 snap-start rounded-full px-4 py-2 text-sm font-semibold ${
-              name === s.name ? "bg-primary text-primary-foreground" : "bg-card-elevated text-foreground/80"
+              serviceId === s.id ? "bg-primary text-primary-foreground" : "bg-card-elevated text-foreground/80"
             }`}
           >
             {s.name}
@@ -538,7 +548,10 @@ function EditSheet({
       </div>
       <input
         value={name}
-        onChange={(e) => setName(e.target.value)}
+        onChange={(e) => {
+          setName(e.target.value);
+          setServiceId(null);
+        }}
         className="w-full rounded-2xl bg-card-elevated px-4 py-3 outline-none placeholder:text-muted-foreground"
         placeholder="Nome do serviço"
       />
@@ -584,6 +597,7 @@ function EditSheet({
           const owner = Math.round((p - barber) * 100) / 100;
           onSave({
             service_name: name.trim(),
+            service_id: serviceId,
             price: p,
             barber_share: barber,
             owner_share: owner,

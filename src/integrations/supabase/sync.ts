@@ -76,8 +76,13 @@ export async function pullAll(userId: string, opts?: { force?: boolean }): Promi
 
 async function runOp(userId: string, op: OutboxOp): Promise<void> {
   let error: { message: string } | null = null;
-  if (op.kind === "appt-upsert")
-    ({ error } = await supabase.from("appointments").upsert({ ...op.row, user_id: userId }, { onConflict: "id" }));
+  if (op.kind === "appt-upsert") {
+    // Bases sem a migração histórica aceitam atendimentos comuns normalmente.
+    // Também limpa operações antigas já persistidas na fila do aparelho.
+    const row = { ...op.row };
+    if (row.is_historical === false) delete row.is_historical;
+    ({ error } = await supabase.from("appointments").upsert({ ...row, user_id: userId }, { onConflict: "id" }));
+  }
   else if (op.kind === "appt-delete")
     ({ error } = await supabase.from("appointments").delete().eq("id", op.id));
   else if (op.kind === "service-upsert")

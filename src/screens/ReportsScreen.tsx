@@ -94,6 +94,7 @@ const ranges: { key: Exclude<Range, "custom">; label: string }[] = [
 
 export function ReportsScreen() {
   const appointments = useAppStore((s) => s.appointments);
+  const activeTab = useAppStore((s) => s.activeTab);
   const profile = useAppStore((s) => s.profile);
   const workSchedule = useAppStore((s) => s.workSchedule);
   const { user } = useAuth();
@@ -116,6 +117,12 @@ export function ReportsScreen() {
   const [exporting, setExporting] = useState(false);
   const [shopName, setShopName] = useState(profile.barbershop_name);
 
+  const [dayKey, setDayKey] = useState(() => startOfDay(new Date()).getTime());
+  useEffect(() => {
+    const id = window.setInterval(() => setDayKey(startOfDay(new Date()).getTime()), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+
   const [weeklyHistory, setWeeklyHistory] = useState<WeeklyStat[]>([]);
   const [aiResult, setAiResult] = useState<ReportAIResult | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
@@ -135,7 +142,7 @@ export function ReportsScreen() {
       return defaultRangeFor("7d");
     }
     return defaultRangeFor(range);
-  }, [range, customRange]);
+  }, [range, customRange, dayKey]);
 
   // Persist
   useEffect(() => {
@@ -192,6 +199,7 @@ export function ReportsScreen() {
 
   // AI consultancy — debounced
   useEffect(() => {
+    if (activeTab !== "reports") return;
     const id = ++aiReqId.current;
     setAiLoading(true);
     const t = setTimeout(async () => {
@@ -253,6 +261,7 @@ export function ReportsScreen() {
     }, 700);
     return () => clearTimeout(t);
   }, [
+    activeTab,
     analytics,
     weeklyHistory,
     label,
