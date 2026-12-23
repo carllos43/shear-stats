@@ -66,9 +66,9 @@
   /* Identidade iOS escura */
   --background: #111827;
   --foreground: #F8FAFC;
-  --card: #1E293B;
+  --card: oklch(0.235 0.04 265);
   --card-foreground: #F8FAFC;
-  --card-elevated: #253344;
+  --card-elevated: oklch(0.28 0.04 265);
   --popover: #1E293B;
   --popover-foreground: #F8FAFC;
   --primary: #60A5FA;
@@ -76,7 +76,7 @@
   --secondary: #1E293B;
   --secondary-foreground: #F8FAFC;
   --muted: #1E293B;
-  --muted-foreground: #94A3B8;
+  --muted-foreground: oklch(0.79 0.025 255);
   --accent: #60A5FA;
   --accent-foreground: #0F172A;
   --destructive: #F87171;
@@ -105,7 +105,7 @@
 .dark {
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
+  --card: oklch(0.235 0.04 265);
   --card-foreground: oklch(0.984 0.003 247.858);
   --popover: oklch(0.208 0.042 265.755);
   --popover-foreground: oklch(0.984 0.003 247.858);
@@ -114,7 +114,7 @@
   --secondary: oklch(0.279 0.041 260.031);
   --secondary-foreground: oklch(0.984 0.003 247.858);
   --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
+  --muted-foreground: oklch(0.79 0.025 255);
   --accent: oklch(0.279 0.041 260.031);
   --accent-foreground: oklch(0.984 0.003 247.858);
   --destructive: oklch(0.704 0.191 22.216);
@@ -252,7 +252,7 @@
     --secondary: oklch(0.94 0.003 260);
     --secondary-foreground: oklch(0.15 0 0);
     --muted: oklch(0.94 0.003 260);
-    --muted-foreground: oklch(0.5 0.01 260);
+    --muted-foreground: oklch(0.46 0.015 260);
     --accent: oklch(0.68 0.13 75);
     --ring: oklch(0.68 0.13 75);
     --success: oklch(0.62 0.17 145);
@@ -272,8 +272,6 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 @utility glass-strong {
-  background: rgba(30, 41, 59, 0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--card);
+  border: 1px solid var(--border);
 }
