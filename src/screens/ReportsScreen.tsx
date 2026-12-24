@@ -259,7 +259,10 @@ export function ReportsScreen() {
         if (id === aiReqId.current) setAiLoading(false);
       }
     }, 700);
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(t);
+      if (aiReqId.current === id) aiReqId.current += 1;
+    };
   }, [
     activeTab,
     analytics,

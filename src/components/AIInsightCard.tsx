@@ -99,7 +99,10 @@ export function AIInsightCard(props: Props) {
         if (id === reqId.current) setLoading(false);
       }
     }, 600);
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(t);
+      if (reqId.current === id) reqId.current += 1;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     activeTab,

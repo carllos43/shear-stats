@@ -143,6 +143,7 @@ function SmartGoalV2Section({
 
 export function AnalyticsScreen() {
   const appointments = useAppStore((s) => s.appointments);
+  const activeTab = useAppStore((s) => s.activeTab);
   const profile = useAppStore((s) => s.profile);
   const workSchedule = useAppStore((s) => s.workSchedule);
   const { user } = useAuth();
@@ -154,9 +155,10 @@ export function AnalyticsScreen() {
 
   // tick a cada 60s para recalcular meta inteligente em tempo real
   useEffect(() => {
+    if (activeTab !== "analytics") return;
     const id = setInterval(() => setTick((t) => t + 1), 60_000);
     return () => clearInterval(id);
-  }, []);
+  }, [activeTab]);
 
   // Sincroniza histórico semanal: salva semanas anteriores e carrega últimas 4.
   useEffect(() => {
@@ -247,7 +249,7 @@ export function AnalyticsScreen() {
   // Ocupação por período: usa work_schedule (clamp por janela de cada dia).
   const occ = useMemo(
     () => periodOccupancy(from, to, appointments, workSchedule),
-    [from, to, appointments, workSchedule],
+    [from, to, appointments, workSchedule, tick, activeTab],
   );
   const workedHoursOcc = occ.workedMinutes / 60;
   const idleHours = occ.idleMinutes / 60;

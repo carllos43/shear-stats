@@ -8,6 +8,7 @@ import { formatBRL, formatTime, haptic } from "@/lib/haptics";
 
 export function TimerScreen() {
   const timer = useAppStore((s) => s.timer);
+  const activeTab = useAppStore((s) => s.activeTab);
   const startTimer = useAppStore((s) => s.startTimer);
   const pauseTimer = useAppStore((s) => s.pauseTimer);
   const resetTimer = useAppStore((s) => s.resetTimer);
@@ -21,10 +22,10 @@ export function TimerScreen() {
   // Live tick: força re-render a cada segundo enquanto rodando
   const [, setTick] = useState(0);
   useEffect(() => {
-    if (!timer.isRunning) return;
+    if (!timer.isRunning || activeTab !== "timer") return;
     const id = window.setInterval(() => setTick((t) => t + 1), 1000);
     return () => window.clearInterval(id);
-  }, [timer.isRunning]);
+  }, [timer.isRunning, activeTab]);
 
   const elapsed = getElapsed();
   const hasActivity = timer.isRunning || elapsed > 0;

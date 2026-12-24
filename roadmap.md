@@ -1,11 +1,12 @@
 # Historical financial import
 
 ## SaaS error review
-- [ ] Sync normal appointments without requiring the absent is_historical database column.
-- [ ] Clamp worked time to the current time and keep regression tests.
-- [ ] Preserve service links during edits and stable focus in open sheets.
-- [ ] Refresh dates after midnight, pause hidden AI requests, and reduce timer renders.
-- [ ] Run regression tests and public desktop/mobile checks; authenticated checks require access to the existing account.
+- [x] Sync normal appointments without requiring the absent is_historical database column; verified with intercepted requests, including service edits.
+- [x] Clamp worked time to the current time; two regression tests passed.
+- [x] Preserve service links during edits and stable focus in open sheets; verified in the running app with simulated data.
+- [x] Refresh dates after midnight, pause hidden AI requests, and reduce timer renders; verified navigation and midnight rollover.
+- [x] Run regression tests and desktop/mobile browser checks with simulated service responses.
+- [ ] Verify real account persistence, offline resend, and PDF download; waits on access to an authenticated real account. No real records were modified during checks.
 
 - [x] Read the import requirements and verify the supplied weekly totals.
 - [x] Check available database access: the existing external connection is not accessible through database tools or managed credentials.
